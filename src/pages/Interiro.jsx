@@ -16,7 +16,7 @@ export default function Interiro() {
 
       <iframe
         src="https://interior.vr-twins.com/"
-        className="w-full h-full border-0 block"
+        className="w-full h-full fullscreen border-0 block"
         allow="fullscreen"
         onLoad={() => setLoaded(true)}
       />
