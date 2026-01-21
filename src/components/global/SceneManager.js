@@ -14,17 +14,39 @@ const setVh = () => {
   );
 };
 
-export async function goFullScreen() {
-  const elem = document.documentElement;
+// export async function goFullScreen() {
+//   const elem = document.documentElement;
 
-  if (elem.requestFullscreen) {
-    await elem.requestFullscreen();
-  } else if (elem.webkitRequestFullscreen) {
-    await elem.webkitRequestFullscreen();
-  } else if (elem.msRequestFullscreen) {
-    await elem.msRequestFullscreen();
-  } else {
-    console.warn("Fullscreen API not supported.");
+//   if (elem.requestFullscreen) {
+//     await elem.requestFullscreen();
+//     await document?.getElementById("root")?.requestFullscreen();
+//   } else if (elem.webkitRequestFullscreen) {
+//     await document?.getElementById("root")?.webkitRequestFullscreen();
+//     await elem.webkitRequestFullscreen();
+//   } else if (elem.msRequestFullscreen) {
+//     await elem.msRequestFullscreen();
+//   } else {
+//     console.warn("Fullscreen API not supported.");
+//   }
+
+//   setVh();
+// }
+
+export async function goFullScreen() {
+  const elem = document.getElementById("root") || document.documentElement;
+
+  try {
+    if (elem.requestFullscreen) {
+      await elem.requestFullscreen();
+    } else if (elem.webkitRequestFullscreen) {
+      await elem.webkitRequestFullscreen();
+    } else if (elem.msRequestFullscreen) {
+      await elem.msRequestFullscreen();
+    } else {
+      console.warn("الـ Fullscreen API غير مدعومة على هذا المتصفح.");
+    }
+  } catch (err) {
+    console.error(`حدث خطأ أثناء محاولة تفعيل ملء الشاشة: ${err.message}`);
   }
 
   setVh();
@@ -33,14 +55,33 @@ export async function goFullScreen() {
 export async function exitFullScreen() {
   if (document.exitFullscreen) {
     await document.exitFullscreen();
+    await document?.getElementById("root")?.exitFullscreen();
   } else if (document.webkitExitFullscreen) {
     await document.webkitExitFullscreen();
+    await document?.getElementById("root")?.webkitExitFullscreen();
   } else if (document.msExitFullscreen) {
     await document.msExitFullscreen();
   }
 
   setVh();
 }
+
+// export async function exitFullScreen() {
+//   const elem = document.getElementById("root") || document.documentElement;
+//   try {
+//     if (elem.exitFullscreen) {
+//       await elem.exitFullscreen();
+//     } else if (elem.webkitExitFullscreen) {
+//       await elem.webkitExitFullscreen();
+//     } else if (document.msExitFullscreen) {
+//       await document.msExitFullscreen();
+//     }
+//   } catch (err) {
+//     console.error("حدث خطأ أثناء محاولة الخروج من وضع ملء الشاشة:", err);
+//   }
+
+//   setVh();
+// }
 
 export const deactiveScene = (scene) => {
   if (!scene) return;

@@ -12,7 +12,7 @@ export default function SideMenu() {
   };
   return (
     <aside ref={sideMenuRef}>
-      <div className="absolute z-10 lg:left-9 mobile-view:left-3 left-3 top-1/2 -translate-y-1/2 origin-center">
+      <div className="absolute z-10 lg:left-9 mobile-view:left-[calc(0.25rem+env(safe-area-inset-left))] left-3 top-1/2 -translate-y-1/2 origin-center">
         <button onClick={handleClick}>
           <CircleIcon className="size-16 relative z-10">
             <svg

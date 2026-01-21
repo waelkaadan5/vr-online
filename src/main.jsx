@@ -13,9 +13,19 @@ const queryClient = new QueryClient();
 const setVh = () => {
   document.documentElement.style.setProperty(
     "--vh",
-    `${window.innerHeight * 0.01}px`
+    `${window.innerHeight * 0.01}px`,
   );
 };
+
+window.addEventListener(
+  "wheel",
+  function (e) {
+    if (e.ctrlKey) {
+      e.preventDefault();
+    }
+  },
+  { passive: false },
+);
 
 setVh();
 window.addEventListener("resize", setVh);
@@ -31,5 +41,5 @@ createRoot(document.getElementById("root")).render(
         </QueryClientProvider>
       </MenusProvider>
     </BrowserRouter>
-  </StrictMode>
+  </StrictMode>,
 );

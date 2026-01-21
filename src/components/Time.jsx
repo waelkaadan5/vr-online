@@ -121,10 +121,10 @@ export default function Time({ setTime, time, sceneControls }) {
 
   const handleClick = () => ref.current.classList.toggle("time-open");
   return (
-    <button
+    <div
       ref={timeBtnRef}
       onClick={handleClick}
-      className="absolute z-2 lg:top-10 mobile-view:top-3 top-3 lg:left-6 mobile-view:left-2 left-2 flex items-center lg:gap-5 mobile-view:gap-0 pointer-events-auto"
+      className="absolute z-2 lg:top-10 mobile-view:top-2.5 top-3 lg:left-6 mobile-view:left-[env(safe-area-inset-left)] left-2 flex items-center lg:gap-5 mobile-view:gap-0 pointer-events-auto"
     >
       <BackBtn
         ClassName={"static! left-0! top-0!"}
@@ -153,6 +153,6 @@ export default function Time({ setTime, time, sceneControls }) {
           />
         </svg>
       </CircleIcon>
-    </button>
+    </div>
   );
 }

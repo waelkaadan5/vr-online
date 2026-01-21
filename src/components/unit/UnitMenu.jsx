@@ -19,12 +19,12 @@ function Btns({ handleOpenForm, handleOpenGallery, className }) {
         Interest
       </button>
 
-      <Link
-        to="/interior"
+      <a
+        href="https://interior.vr-twins.com/"
         className="[background:linear-gradient(0deg,rgba(0,0,0,0.2)_0%,rgba(0,0,0,0.2)_100%),radial-gradient(83.12%_98.09%_at_112.61%_30.33%,rgba(255,255,255,0.16)_0%,rgba(255,255,255,0)_100%),rgba(152,204,253,0.7)] lg:px-10 lg:py-3 mobile-view:px-2 mobile-view:py-1 px-2 py-1 lg:rounded-full cursor-pointer hover:opacity-70 transition-opacity duration-300 mobile-view:rounded-md rounded-md"
       >
         Interior
-      </Link>
+      </a>
 
       <button
         onClick={handleOpenGallery}
