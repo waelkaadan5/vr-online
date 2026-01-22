@@ -171,6 +171,12 @@ function Options({ filter, setFilter, currentScene, openFilter }) {
         <div className="grid landscape:grid-cols-[repeat(3,minmax(max-content,1fr))] grid-cols-2 lg:gap-y-3 gap-y-1.5 lg:gap-x-2 mobile-view:gap-y-1.5 mobile-view:gap-x-1 gap-x-1">
           <Option
             openFilter={openFilter}
+            text="1"
+            field={{ field: "bedrooms_count", value: 1 }}
+            setFilter={setFilter}
+          />
+          <Option
+            openFilter={openFilter}
             text="2"
             field={{ field: "bedrooms_count", value: 2 }}
             setFilter={setFilter}
@@ -179,12 +185,6 @@ function Options({ filter, setFilter, currentScene, openFilter }) {
             openFilter={openFilter}
             text="3"
             field={{ field: "bedrooms_count", value: 3 }}
-            setFilter={setFilter}
-          />
-          <Option
-            openFilter={openFilter}
-            text="4"
-            field={{ field: "bedrooms_count", value: 4 }}
             setFilter={setFilter}
           />
         </div>
@@ -196,6 +196,12 @@ function Options({ filter, setFilter, currentScene, openFilter }) {
         <div className="grid landscape:grid-cols-[repeat(3,minmax(max-content,1fr))] grid-cols-2 lg:gap-y-3 gap-y-1.5 lg:gap-x-2 mobile-view:gap-y-1.5 mobile-view:gap-x-1 gap-x-1">
           <Option
             openFilter={openFilter}
+            text="1"
+            field={{ field: "bathrooms_count", value: 1 }}
+            setFilter={setFilter}
+          />
+          <Option
+            openFilter={openFilter}
             text="2"
             field={{ field: "bathrooms_count", value: 2 }}
             setFilter={setFilter}
@@ -204,12 +210,6 @@ function Options({ filter, setFilter, currentScene, openFilter }) {
             openFilter={openFilter}
             text="3"
             field={{ field: "bathrooms_count", value: 3 }}
-            setFilter={setFilter}
-          />
-          <Option
-            openFilter={openFilter}
-            text="4"
-            field={{ field: "bathrooms_count", value: 4 }}
             setFilter={setFilter}
           />
         </div>
