@@ -572,7 +572,7 @@ function Svg3({ onClick, onEnter, onLeave }) {
 function Svg1({ onClick, onEnter, onLeave }) {
   return (
     <svg
-      className="absolute z-20 inset-0 w-screen h-screen h-svh  origin-center hidden fullscreen"
+      className="absolute z-20 inset-0 w-screen h-screen h-svh origin-center hidden fullscreen"
       preserveAspectRatio="xMidYMid slice"
       xmlns="http://www.w3.org/2000/svg"
       id="Layer_1"
@@ -1134,7 +1134,7 @@ function Svgs() {
 
   const [hoveredBuilding, setHoveredBuilding] = useState(null);
 
-  const { mutate: getUnit, data, isPending: loading } = useGetUnitById();
+  const { mutateAsync: getUnit, data, isPending: loading } = useGetUnitById();
   const { typesMenuRef } = useContext(MenusContext);
 
   const [isHoverCapable, setIsHoverCapable] = useState(true);
@@ -1165,8 +1165,19 @@ function Svgs() {
     setHoveredBuilding(null);
   };
 
-  const onClick = (e) => {
-    getUnit(e.currentTarget.id);
+  const onClick = async (e) => {
+    const target = e.currentTarget;
+
+    const data = await getUnit(target.id);
+
+    if (!data?.unit.available) {
+      setOpen(false);
+      typesMenuRef.current.classList.remove("types-close");
+      target.classList.add("sold-unit");
+      target.classList.remove("available-unit");
+      return;
+    }
+
     setOpen(true);
     typesMenuRef.current.classList.add("types-close");
   };

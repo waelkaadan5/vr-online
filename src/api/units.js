@@ -1,5 +1,6 @@
 export const getProjectUnits = async () => {
   try {
+    console.log("refetched");
     const data = await fetch("https://development.vr-twins.com/api/units");
 
     if (!data.ok) throw new Error("Failed to fetch units.");
@@ -21,7 +22,7 @@ export const getProjectUnits = async () => {
 export const getUnitById = async (id) => {
   try {
     const data = await fetch(
-      `https://development.vr-twins.com/api/units/${id}`
+      `https://development.vr-twins.com/api/units/${id}`,
     );
 
     console.log("data from api:", data);

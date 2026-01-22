@@ -33,8 +33,6 @@ function Option({ text, field, openFilter, setFilter }) {
         }
       }
 
-      console.log("newFilter:", newFilter);
-
       return newFilter;
     });
   };
@@ -51,35 +49,34 @@ function Option({ text, field, openFilter, setFilter }) {
 
 function Options({ filter, setFilter, currentScene, openFilter }) {
   const unitsPaths = useRef([]);
-  const [isFirstRender, setIsFirstRender] = useState(true);
+  // const [isFirstRender, setIsFirstRender] = useState(true);
   const filteredUnits = useRef([]);
 
   const { data } = useUnits("durar");
   const units = data?.units?.filter((u) => u.id <= 29);
 
   useEffect(() => {
-    if (!openFilter) {
-      setIsFirstRender(true);
-      return;
-    }
+    if (!openFilter) return;
 
     unitsPaths.current = Array.from(
-      document.getElementById(`units-${currentScene + 1}`)?.children || []
+      document.getElementById(`units-${currentScene + 1}`)?.children || [],
     );
 
     if (unitsPaths?.current.length < 1) return;
 
-    if (isFirstRender && units?.length > 0) {
+    if (units?.length > 0) {
       units.forEach((u) => {
         const unitPath = unitsPaths.current.find((path) => path.id == u.id);
         if (!unitPath) return;
         if (u.available) {
           unitPath.classList.add("available-unit");
+          unitPath.classList.remove("sold-unit");
           unitPath.dataset.name = u.unit_no;
-        } else unitPath.classList.add("sold-unit");
+        } else {
+          unitPath.classList.add("sold-unit");
+          unitPath.classList.remove("available-unit");
+        }
       });
-
-      setIsFirstRender(false);
     }
 
     if (units?.length && filter) {
@@ -93,7 +90,7 @@ function Options({ filter, setFilter, currentScene, openFilter }) {
           const f = filter[key];
           if (Array.isArray(f)) return f.includes(u[key]);
           return u[key] === f;
-        })
+        }),
       );
       colorizeUnit();
     }
