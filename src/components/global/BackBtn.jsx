@@ -23,8 +23,8 @@ export default function BackBtn({
           xmlns="http://www.w3.org/2000/svg"
         >
           <path
-            fill-rule="evenodd"
-            clip-rule="evenodd"
+            fillRule="evenodd"
+            clipRule="evenodd"
             d="M208.333 176.229C182.847 145.118 160.215 127.465 140.438 123.271C120.66 119.076 101.83 118.443 83.9479 121.37V177.083L0 86.1719L83.9479 0V52.9531C117.014 53.2135 145.125 65.0764 168.281 88.5417C191.434 112.007 204.785 141.236 208.333 176.229Z"
             fill="url(#paint0_linear_40000142_186)"
           />
@@ -62,8 +62,8 @@ export default function BackBtn({
           xmlns="http://www.w3.org/2000/svg"
         >
           <path
-            fill-rule="evenodd"
-            clip-rule="evenodd"
+            fillRule="evenodd"
+            clipRule="evenodd"
             d="M208.333 176.229C182.847 145.118 160.215 127.465 140.438 123.271C120.66 119.076 101.83 118.443 83.9479 121.37V177.083L0 86.1719L83.9479 0V52.9531C117.014 53.2135 145.125 65.0764 168.281 88.5417C191.434 112.007 204.785 141.236 208.333 176.229Z"
             fill="url(#paint0_linear_40000142_186)"
           />
@@ -76,8 +76,8 @@ export default function BackBtn({
               y2="177.083"
               gradientUnits="userSpaceOnUse"
             >
-              <stop stop-color="#93C5FD" />
-              <stop offset="1" stop-color="#3B82F6" />
+              <stop stopColor="#93C5FD" />
+              <stop offset="1" stopColor="#3B82F6" />
             </linearGradient>
           </defs>
         </svg>

@@ -1,4 +1,4 @@
-import Project from "../components/projects/Project";
+import Project from "../components/project/Project";
 import UnitMenu from "../components/unit/UnitMenu";
 
 import { useContext, useEffect, useState } from "react";
@@ -6,16 +6,14 @@ import { sceneRegistry } from "../components/global/SceneManager";
 import { useGetUnitById } from "../hooks/useUnits";
 import { MenusContext } from "../context/MenusProvider";
 import { AnimatePresence, motion } from "motion/react";
+import ProjectTour from "../components/tours/ProjectTour";
 
-function Svg2({ onClick, onEnter, onLeave }) {
+function Svg1({ onClick, onEnter, onLeave }) {
   return (
     <svg
-      // onMouseMove={onMove}
       className="absolute z-20 inset-0 w-screen h-screen h-svh origin-center hidden fullscreen"
       preserveAspectRatio="xMidYMid slice"
       xmlns="http://www.w3.org/2000/svg"
-      id="Layer_2"
-      data-name="Layer 2"
       viewBox="0 0 1920 1080"
       ref={(el) => {
         if (el) sceneRegistry.svgs["svg-1"] = el;
@@ -288,15 +286,12 @@ function Svg2({ onClick, onEnter, onLeave }) {
   );
 }
 
-function Svg3({ onClick, onEnter, onLeave }) {
+function Svg2({ onClick, onEnter, onLeave }) {
   return (
     <svg
-      // onMouseMove={onMove}
       className="absolute z-20 inset-0 w-screen h-screen h-svh  origin-center hidden fullscreen"
       preserveAspectRatio="xMidYMid slice"
       xmlns="http://www.w3.org/2000/svg"
-      id="Layer_3"
-      data-name="Layer 3"
       viewBox="0 0 1920 1080"
       ref={(el) => {
         if (el) sceneRegistry.svgs["svg-2"] = el;
@@ -569,14 +564,12 @@ function Svg3({ onClick, onEnter, onLeave }) {
   );
 }
 
-function Svg1({ onClick, onEnter, onLeave }) {
+function Svg4({ onClick, onEnter, onLeave }) {
   return (
     <svg
       className="absolute z-20 inset-0 w-screen h-screen h-svh origin-center hidden fullscreen"
       preserveAspectRatio="xMidYMid slice"
       xmlns="http://www.w3.org/2000/svg"
-      id="Layer_1"
-      data-name="Layer 1"
       viewBox="0 0 1920 1080"
       ref={(el) => {
         if (el) sceneRegistry.svgs["svg-4"] = el;
@@ -849,7 +842,7 @@ function Svg1({ onClick, onEnter, onLeave }) {
   );
 }
 
-function Svg4({ onClick, onEnter, onLeave }) {
+function Svg3({ onClick, onEnter, onLeave }) {
   return (
     <svg
       ref={(el) => {
@@ -858,8 +851,6 @@ function Svg4({ onClick, onEnter, onLeave }) {
       className="absolute z-20 inset-0 w-screen h-screen h-svh  origin-center hidden fullscreen"
       preserveAspectRatio="xMidYMid slice"
       xmlns="http://www.w3.org/2000/svg"
-      id="Layer_1"
-      data-name="Layer 1"
       viewBox="0 0 1920 1080"
     >
       <g id="units-3">
@@ -1131,10 +1122,12 @@ function Svg4({ onClick, onEnter, onLeave }) {
 
 function Svgs() {
   const [open, setOpen] = useState(false);
+  const [selectedId, setSelectedId] = useState(null);
 
   const [hoveredBuilding, setHoveredBuilding] = useState(null);
 
-  const { mutateAsync: getUnit, data, isPending: loading } = useGetUnitById();
+  const { data, isPending: loading, isLoading } = useGetUnitById(selectedId);
+
   const { typesMenuRef } = useContext(MenusContext);
 
   const [isHoverCapable, setIsHoverCapable] = useState(true);
@@ -1148,6 +1141,33 @@ function Svgs() {
 
     return () => mq.removeEventListener("change", listener);
   }, []);
+
+  useEffect(() => {
+    const hasVisited = sessionStorage.getItem("visited_durar");
+    if (!hasVisited) {
+      const unitId = window.localStorage.getItem("currentUnit");
+      if (unitId) {
+        setSelectedId(JSON.parse(unitId));
+        sessionStorage.setItem("visited_durar", "true");
+      }
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!data) return;
+
+    if (!data.available) {
+      setOpen(false);
+      typesMenuRef.current?.classList.remove("types-close");
+
+      const el = document.getElementById(selectedId);
+      el?.classList.add("sold-unit");
+      el?.classList.remove("available-unit");
+    } else {
+      setOpen(true);
+      typesMenuRef.current?.classList.add("types-close");
+    }
+  }, [data, selectedId]);
 
   const handleMouseEnter = (e) => {
     if (!isHoverCapable) return;
@@ -1165,31 +1185,30 @@ function Svgs() {
     setHoveredBuilding(null);
   };
 
-  const onClick = async (e) => {
-    const target = e.currentTarget;
-
-    const data = await getUnit(target.id);
-
-    if (!data?.unit.available) {
-      setOpen(false);
-      typesMenuRef.current.classList.remove("types-close");
-      target.classList.add("sold-unit");
-      target.classList.remove("available-unit");
-      return;
-    }
+  const onClick = (e) => {
+    const id = e.currentTarget.id;
 
     setOpen(true);
-    typesMenuRef.current.classList.add("types-close");
+
+    if (id === selectedId) {
+      if (data && data.available) {
+        setOpen(true);
+        typesMenuRef.current?.classList.add("types-close");
+      } else {
+        setOpen(false);
+      }
+    } else {
+      setSelectedId(id);
+    }
   };
 
   const handleClose = () => {
     setOpen(false);
     typesMenuRef.current.classList.remove("types-close");
   };
-
   return (
     <>
-      <div className="project-svg relative">
+      <div className="project-svg absolute top-0 left-0 w-full h-full">
         <Svg1
           onClick={onClick}
           onEnter={handleMouseEnter}
@@ -1232,9 +1251,22 @@ function Svgs() {
 
       <UnitMenu
         open={open}
-        unit={data?.unit}
+        setOpen={setOpen}
+        unit={data}
         loading={loading}
         handleClose={handleClose}
+      />
+
+      <ProjectTour
+        handleClose={handleClose}
+        isLoading={isLoading}
+        openUnitCard={() => {
+          if (selectedId == 10) {
+            setOpen(true);
+            typesMenuRef.current?.classList.add("types-close");
+          }
+          setSelectedId(10);
+        }}
       />
     </>
   );

@@ -14,14 +14,14 @@ export default function ViewBtn() {
 
   const handleCurrentScene = () => {
     if (sceneNumber == 1) {
-      deactiveScene(sceneRegistry.one);
-      activeScene(sceneRegistry.two, null, true);
-      sceneRegistry.svg.classList.remove("invisible");
+      deactiveScene(sceneRegistry.master_plan);
+      activeScene(sceneRegistry.zones);
+      sceneRegistry.highlights.durar.classList.remove("invisible");
       setSceneNumber(2);
     } else {
-      deactiveScene(sceneRegistry.two, sceneRegistry.svg, true);
-      activeScene(sceneRegistry.one);
-      sceneRegistry.svg.classList.add("invisible");
+      deactiveScene(sceneRegistry.zones);
+      activeScene(sceneRegistry.master_plan);
+      sceneRegistry.highlights.durar.classList.add("invisible");
       setSceneNumber(1);
     }
   };
@@ -32,12 +32,11 @@ export default function ViewBtn() {
 
   const handleClick = () => {
     SideMenuBtnRef.current.classList.remove("menu-open");
-
     handleCurrentScene();
   };
   return (
     <li className="absolute lg:translate-x-24 lg:-translate-y-32 mobile-view:translate-x-20 mobile-view:-translate-y-20 translate-x-20 -translate-y-20">
-      <button onClick={handleClick} title="Show Zones">
+      <button id="eye-icon" onClick={handleClick} title="Show Zones">
         <CircleIcon className="size-14">
           <svg
             xmlns="http://www.w3.org/2000/svg"

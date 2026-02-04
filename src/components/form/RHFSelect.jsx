@@ -10,6 +10,7 @@ export default function RHFSelect({
   label,
   disabled,
   placeholderSearch,
+  isAr,
 }) {
   return (
     <Controller
@@ -20,6 +21,7 @@ export default function RHFSelect({
         <div>
           <CustomSelectWithSearch
             className="block"
+            isAr={isAr}
             btnClassName="lg:text-lg mobile-view:text-sm text-black"
             itemClassName="lg:text-lg mobile-view:text-sm text-black"
             label={label}

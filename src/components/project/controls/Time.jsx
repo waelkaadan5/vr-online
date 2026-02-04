@@ -1,51 +1,61 @@
-import CircleIcon from "./global/CircleIcon";
-import BackBtn from "./global/BackBtn";
-import FullScreenBtn from "./projects/FullScreenBtn";
+import useControlsStore from "../../../stores/useControlsStore";
+import CircleIcon from "../../global/CircleIcon";
 
-import { useContext, useRef } from "react";
-import { MenusContext } from "../context/MenusProvider";
+import { useShallow } from "zustand/shallow";
 import {
   activeScene,
   deactiveCurrentScene,
   sceneRegistry,
-} from "./global/SceneManager";
+} from "../../global/SceneManager";
+import { useRef } from "react";
 
-function Icons({ ref, setTime, time, sceneControls }) {
+function TimeToggles({ ref, sceneControlsRef, close }) {
+  const { changeTime, time } = useControlsStore(
+    useShallow((state) => ({
+      time: state.time,
+      changeTime: state.changeTime,
+    })),
+  );
+
   const rePlay = () => {
-    if (sceneControls?.current)
-      sceneControls.current.classList.remove("disable-controls");
+    if (sceneControlsRef?.current)
+      sceneControlsRef.current.classList.remove("disable-controls");
   };
+
   const onDay = () => {
     deactiveCurrentScene(time);
-
     activeScene(
-      sceneRegistry.videos.day[`angle${sceneRegistry.currentScene + 1}`]
+      sceneRegistry.videos.day[`angle${sceneRegistry.currentScene + 1}`],
     );
 
+    close();
+
     sceneRegistry.time = "day";
-    setTime("day");
+    changeTime("day");
     rePlay();
   };
 
   const onNight = () => {
     deactiveCurrentScene(time);
     activeScene(
-      sceneRegistry.videos.night[`angle${sceneRegistry.currentScene + 1}`]
+      sceneRegistry.videos.night[`angle${sceneRegistry.currentScene + 1}`],
     );
 
+    close();
+
     sceneRegistry.time = "night";
-    setTime("night");
+    changeTime("night");
 
     rePlay();
   };
   return (
     <ul
       ref={ref}
-      className="flex items-center lg:py-2.5 mobile-view:py-0.5 py-0.5 justify-evenly lg:min-w-40 mobile-view:min-w-fit mobile-view:px-2 max-lg:px-2 rounded-4xl absolute left-24 top-1/2 opacity-1 transition-[transform_opacity] duration-400 time-list ease-initial pointer-events-none lg:[transform:translateX(3rem)_translateY(-50%)] [transform:translateX(2rem)_translateY(-50%)] mobile-view:gap-2 max-lg:gap-2"
+      className="flex items-center lg:py-2.5 mobile-view:py-0 py-0 justify-evenly lg:min-w-40 mobile-view:min-w-fit mobile-view:px-0.5 max-lg:px-0.5 rounded-4xl absolute lg:left-24 mobile-view:left-14 left-14 top-1/2 opacity-1 transition-[transform_opacity] duration-300 time-list ease-initial pointer-events-none lg:[transform:translateX(-3rem)_translateY(-50%)] mobile-view:[transform:translateX(-2rem)_translateY(-50%)] [transform:translateX(-2rem)_translateY(-50%)] mobile-view:gap-0 max-lg:gap-0"
     >
       <li>
         <button onClick={onNight}>
-          <CircleIcon className="lg:size-12 mobile-view:size-10 size-10 max-lg:scale-75! mobile-view:scale-75!">
+          <CircleIcon className="lg:size-12 mobile-view:size-11! size-11! max-lg:scale-75! mobile-view:scale-75!">
             <svg
               width="22"
               height="22"
@@ -53,14 +63,14 @@ function Icons({ ref, setTime, time, sceneControls }) {
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
             >
-              <g clip-path="url(#clip0_40000107_1745)">
+              <g clipPath="url(#clip0_40000107_1745)">
                 <path
                   d="M85.0318 45.3603C73.7507 48.4651 61.6984 46.9635 51.5239 41.1856C41.3495 35.4076 33.8856 25.8261 30.7729 14.5472C29.8341 10.9575 29.3619 7.2618 29.368 3.55141C19.2204 7.4112 10.8578 14.8861 5.88815 24.5389C0.918533 34.1916 -0.30727 45.3408 2.44643 55.8428C8.70627 79.2048 32.9598 93.0185 56.6734 86.6644C76.6478 81.3123 89.7486 63.3469 89.6613 43.8458C88.1364 44.4381 86.5803 44.9465 84.9999 45.3688L85.0318 45.3603Z"
                   fill="url(#paint0_linear_40000107_1745)"
                   stroke="#72B9D5"
-                  stroke-width="0.1875"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
+                  strokeWidth="0.1875"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
                 />
               </g>
               <defs>
@@ -72,8 +82,8 @@ function Icons({ ref, setTime, time, sceneControls }) {
                   y2="98.1565"
                   gradientUnits="userSpaceOnUse"
                 >
-                  <stop stop-color="#93C5FD" />
-                  <stop offset="1" stop-color="#3B82F6" />
+                  <stop stopColor="#93C5FD" />
+                  <stop offset="1" stopColor="#3B82F6" />
                 </linearGradient>
                 <clipPath id="clip0_40000107_1745">
                   <rect width="89.3333" height="89.3333" fill="white" />
@@ -86,7 +96,7 @@ function Icons({ ref, setTime, time, sceneControls }) {
 
       <li>
         <button onClick={onDay}>
-          <CircleIcon className="lg:size-12 mobile-view:size-10 size-10 max-lg:scale-75! mobile-view:scale-75!">
+          <CircleIcon className="lg:size-12 mobile-view:size-11! size-11! max-lg:scale-75! mobile-view:scale-75!">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="28"
@@ -114,32 +124,10 @@ function Icons({ ref, setTime, time, sceneControls }) {
   );
 }
 
-export default function Time({ setTime, time, sceneControls }) {
-  const ref = useRef(null);
-
-  const { timeBtnRef, setSceneNumber } = useContext(MenusContext);
-
-  const handleClick = () => ref.current.classList.toggle("time-open");
+function TimeBtn({ onClick }) {
   return (
-    <div
-      ref={timeBtnRef}
-      onClick={handleClick}
-      className="absolute z-2 lg:top-10 mobile-view:top-2.5 top-3 lg:left-6 mobile-view:left-[env(safe-area-inset-left)] left-2 flex items-center lg:gap-5 mobile-view:gap-0 pointer-events-auto"
-    >
-      <BackBtn
-        ClassName={"static! left-0! top-0!"}
-        isLink={true}
-        onClick={() => setSceneNumber(1)}
-      />
-      <FullScreenBtn />
-
-      <Icons
-        sceneControls={sceneControls}
-        setTime={setTime}
-        ref={ref}
-        time={time}
-      />
-      <CircleIcon className="size-14.5 ">
+    <button id="time-btn" onClick={onClick}>
+      <CircleIcon className="size-14.5 mobile-view:scale-70! max-lg:scale-70!">
         <svg
           width="32"
           height="32"
@@ -153,6 +141,24 @@ export default function Time({ setTime, time, sceneControls }) {
           />
         </svg>
       </CircleIcon>
+    </button>
+  );
+}
+
+export default function Time({ sceneControlsRef }) {
+  const ref = useRef(null);
+
+  const handleClick = () => ref.current.classList.toggle("time-open");
+
+  return (
+    <div className="relative">
+      <TimeBtn onClick={handleClick} />
+
+      <TimeToggles
+        close={handleClick}
+        ref={ref}
+        sceneControlsRef={sceneControlsRef}
+      />
     </div>
   );
 }

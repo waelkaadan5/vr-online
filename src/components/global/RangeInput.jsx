@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 export default function RangeInput({
   setFilter,
   name,
+  valueClassName = "",
   siffix = "",
   min = 0,
   max = 100,
@@ -80,14 +81,16 @@ export default function RangeInput({
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="absolute lg:-top-12 -top-9 left-0 transform -translate-x-1/2"
+          className="absolute lg:-top-12 mobile-view:-top-7 -top-7 left-0 transform -translate-x-1/2"
           style={{
             left: `calc(${sliderValRef.current}% + (${
               8 - sliderValRef.current * 0.15
             }px))`,
           }}
         >
-          <div className="radial-bg min-w-max text-white lg:text-base font-semibold px-2 py-1 rounded-md shadow-sm text-xs">
+          <div
+            className={`radial-bg min-w-max text-white lg:text-base font-semibold px-2 py-1 rounded-md shadow-sm mobile-view:text-[0.6rem] text-text-[0.6rem] ${valueClassName}`}
+          >
             {labelValue.toLocaleString()} {siffix}
           </div>
         </motion.div>

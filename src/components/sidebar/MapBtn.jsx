@@ -1,22 +1,22 @@
+import useMapStore from "../../stores/useMapStore";
 import CircleIcon from "../global/CircleIcon";
 
 import { useContext } from "react";
-import { VistaContext } from "../../context/VistaProvider";
 import { MenusContext } from "../../context/MenusProvider";
 
 export default function MapBtn() {
-  const { setOpenMap } = useContext(VistaContext);
+  const openMap = useMapStore((state) => state.openMap);
 
   const { sideMenuRef } = useContext(MenusContext);
 
   const handleClick = () => {
     sideMenuRef.current.classList.add("hide-opacity");
-    setOpenMap(true);
+    openMap();
   };
 
   return (
     <li className="absolute lg:translate-x-32 lg:translate-y-12 mobile-view:traslate-x-30 mobile-view:translate-y-8 translate-x-30 translate-y-8">
-      <button onClick={handleClick} title="Surrounding">
+      <button id="map-icon" onClick={handleClick} title="Surrounding">
         <CircleIcon className="size-14">
           <svg
             width="32"

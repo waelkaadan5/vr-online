@@ -4,7 +4,7 @@ export default function SceneOne() {
   return (
     <video
       ref={(el) => {
-        if (el) sceneRegistry["one"] = el;
+        if (el) sceneRegistry["master_plan"] = el;
       }}
       poster="/imgs/scenes/master.webp"
       preload="auto"

@@ -1,4 +1,4 @@
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import { getProjectUnits, getUnitById } from "../api/units";
 
 export function useUnits(key) {
@@ -11,8 +11,10 @@ export function useUnits(key) {
   });
 }
 
-export function useGetUnitById() {
-  return useMutation({
-    mutationFn: (id) => getUnitById(id),
+export function useGetUnitById(id) {
+  return useQuery({
+    queryKey: [`unit`, id],
+    queryFn: () => getUnitById(id),
+    enabled: !!id,
   });
 }

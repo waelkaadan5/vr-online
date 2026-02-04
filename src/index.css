@@ -35,7 +35,7 @@ input[type="range"] {
   border-radius: 3px;
 
   @media (orientation: landscape) and (max-height: 600px) {
-    height: 18px;
+    height: 12px;
   }
 }
 
@@ -60,8 +60,8 @@ input[type="range"]::-webkit-slider-thumb {
   transition: transform 0.3s;
 
   @media (orientation: landscape) and (max-height: 600px) {
-    height: 18px;
-    width: 18px;
+    height: 12px;
+    width: 12px;
   }
 }
 
@@ -79,7 +79,7 @@ input[type="range"]::-moz-range-thumb {
   cursor: pointer;
 
   @media (orientation: landscape) and (max-height: 600px) {
-    height: 18px;
+    height: 12px;
   }
 }
 
@@ -104,12 +104,8 @@ input[type="range"]::-moz-range-thumb {
     @apply cursor-pointer fill-blue-800/70;
   }
 
-  .about-overlay-hide {
-    @apply opacity-0 pointer-events-none;
-  }
-
-  .about-menu-hide {
-    @apply [transform:translate(-50%,-100%)]!;
+  .hide-about-menu {
+    @apply opacity-0 pointer-events-none [&_.menu]:[transform:translate(-50%,-100%)]!;
   }
 
   .form-input {
@@ -123,7 +119,7 @@ input[type="range"]::-moz-range-thumb {
 
   .types-hide .types-menu,
   .types-close .types-menu {
-    @apply opacity-0 pointer-events-none [transform:translate(-50%,50%)]!;
+    @apply opacity-0 pointer-events-none invisible [transform:translate(-20%,0)]!;
   }
 
   .types-hide .types-back {
@@ -134,8 +130,9 @@ input[type="range"]::-moz-range-thumb {
     @apply fill-red-800/70 pointer-events-none!;
   }
 
-  .hide-controls {
-    @apply opacity-0 pointer-events-none;
+  .hide-scene-controls,
+  .hide-advanced-controls {
+    @apply opacity-0 pointer-events-none invisible;
   }
 
   .disable-controls {
@@ -143,11 +140,11 @@ input[type="range"]::-moz-range-thumb {
   }
 
   .type-option {
-    @apply [background:linear-gradient(0deg,rgba(0,0,0,0.2)_0%,rgba(0,0,0,0.2)_100%),radial-gradient(83.12%_98.09%_at_112.61%_30.33%,rgba(255,255,255,0.16)_0%,rgba(255,255,255,0)_100%),rgba(152,204,253,0.7)] cursor-pointer rounded-lg  lg:text-base mobile-view:text-[0.65rem] text-[0.65rem] xl:py-1.5 w-fit mx-auto lg:px-6 mobile-view:px-3 mobile-view:py-1 px-3 py-1 transition-[transform_background] duration-300 hover:bg-dark-mode2 hover:scale-110 active:bg-dark-mode2 active:scale-110;
+    @apply [background:linear-gradient(0deg,rgba(0,0,0,0.2)_0%,rgba(0,0,0,0.2)_100%),radial-gradient(83.12%_98.09%_at_112.61%_30.33%,rgba(255,255,255,0.16)_0%,rgba(255,255,255,0)_100%),rgba(152,204,253,0.7)] cursor-pointer rounded-lg  lg:text-base mobile-view:text-[0.6rem] text-[0.6rem] xl:py-1.5 w-fit mx-auto lg:px-5.5 mobile-view:px-3 mobile-view:py-1 px-2.5 py-1 transition-[transform_background] duration-300 hover:bg-dark-mode2 hover:scale-110 active:bg-dark-mode2 active:scale-110;
   }
 
   .time-open {
-    @apply opacity-100! lg:[transform:translateX(8.5rem)_translateY(-50%)]! [transform:translateX(5rem)_translateY(-50%)]! mobile-view:[transform:translateX(5rem)_translateY(-50%)]! pointer-events-auto!;
+    @apply opacity-100! lg:[transform:translateX(0)_translateY(-50%)]! [transform:translateX(0)_translateY(-50%)]!  pointer-events-auto!;
   }
 
   .time-list {
@@ -169,7 +166,12 @@ input[type="range"]::-moz-range-thumb {
     touch-action: manipulation;
   }
 
-  .circle {
+  .advanced-controls-btn {
+    @apply lg:px-4 lg:text-sm lg:py-3 mobile-view:p-[0.3rem] p-[0.3rem] cursor-pointer lg:rounded-2xl mobile-view:rounded-lg rounded-lg hover:bg-dark-blue lg:min-w-28 mobile-view:min-w-13 min-w-13 mobile-view:text-[0.6rem]/[1.5] text-[0.6rem]/[1.5] shadow-[0_4px_4px_0_rgba(0,0,0,0.25),0_47px_32px_-16px_rgba(0,0,0,0.15),inset_0_0_48.4px_0_rgba(255,255,255,0.25)];
+  }
+
+  .circle,
+  .dark-bg {
     background:
       radial-gradient(
         83.12% 98.09% at 112.61% 30.33%,

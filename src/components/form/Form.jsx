@@ -3,9 +3,16 @@ import LocationFieldsSelect from "./LocationFieldsSelect";
 import { FormProvider, useForm } from "react-hook-form";
 import { toast } from "react-toastify";
 import { intersetedForm } from "../../api/interseted form";
+import { useTranslation } from "react-i18next";
+import useUnitStore from "../../stores/useUnitStore";
 
-export default function Form({ unit, handleClose }) {
+export default function Form({ handleClose }) {
   const methods = useForm();
+  const { t, i18n } = useTranslation("translation", { keyPrefix: "Form" });
+
+  const unit = useUnitStore((state) => state.unit);
+
+  const isAr = i18n.language == "ar";
   const {
     register,
     formState: { errors },
@@ -17,15 +24,17 @@ export default function Form({ unit, handleClose }) {
 
     await toast
       .promise(() => intersetedForm(data), {
-        pending: "Submitting...",
-        success: "Success",
-        error: "Something went wrong!",
+        pending: t("submitting"),
+        success: t("success"),
+        error: t("error"),
       })
       .finally(handleClose);
   };
 
   return (
-    <div className="fixed top-0 left-0 w-full h-screen h-svh bg-black/60 z-300 fullscreen">
+    <div
+      className={`fixed ${isAr ? "[direction:rtl]" : ""} top-0 left-0 w-full h-screen h-svh bg-black/60 z-300 fullscreen`}
+    >
       <div className="bg-dark-blue border-light-blue lg:pt-10 py-8 mobile-view:py-4 px-10 rounded-lg text-white absolute top-1/2 left-1/2 -translate-1/2 lg:min-w-150 mobile-view:min-w-[50%] min-w-[50%] max-h-[95vh] overflow-auto max-lg:landscape:max-h-screen max-lg:landscape:w-screen mobile-view:w-[80%] mobile-view:max-h-[95%] mobile-view:h-auto max-lg:landscape:h-screen">
         <img
           src="/imgs/logo.png"
@@ -33,7 +42,7 @@ export default function Form({ unit, handleClose }) {
           className="mb-4 mx-auto lg:max-w-100 mobile-view:max-w-80 max-w-80 mobile-view:hidden"
         />
         <h2 className="lg:text-lg mobile-view:text-base w-fit -mt-4 mobile-view:mt-0 mx-auto mb-4 mobile-view:mb-3">
-          Client Registration Form
+          {t("signup")}
         </h2>
 
         <button
@@ -59,12 +68,14 @@ export default function Form({ unit, handleClose }) {
             onSubmit={handleSubmit(onSubmit)}
           >
             <label className="block space-y-0.5">
-              <span className="block mobile-view:text-xs">First Name</span>
+              <span className="block mobile-view:text-xs">
+                {t("firstName")}
+              </span>
               <input
                 {...register("first_name", {
-                  required: "First name is required",
+                  required: t("firstName-required"),
                   validate: (value) =>
-                    value.trim().length > 0 || "First name cannot be empty",
+                    value.trim().length > 0 || t("firstName-empty"),
                 })}
                 className="form-input"
                 type="text"
@@ -78,13 +89,13 @@ export default function Form({ unit, handleClose }) {
             </label>
 
             <label className="block space-y-0.5">
-              <span className="block mobile-view:text-xs">Last Name</span>
+              <span className="block mobile-view:text-xs">{t("lastName")}</span>
               <input
                 {...register("last_name", {
-                  required: "Last name is required",
+                  required: t("lastName-required"),
 
                   validate: (value) =>
-                    value.trim().length > 0 || "Last name cannot be empty",
+                    value.trim().length > 0 || t("lastName-empty"),
                 })}
                 className="form-input"
                 type="text"
@@ -98,13 +109,13 @@ export default function Form({ unit, handleClose }) {
             </label>
 
             <label className="block space-y-0.5">
-              <span className="block mobile-view:text-xs">Phone Number</span>
+              <span className="block mobile-view:text-xs">{t("phone")}</span>
               <input
                 {...register("phone_number", {
-                  required: "Phone number is required",
+                  required: t("phone-required"),
 
                   validate: (value) =>
-                    value.trim().length > 0 || "Phone number cannot be empty",
+                    value.trim().length > 0 || t("phone-empty"),
                 })}
                 className="form-input"
                 type="number"
@@ -117,22 +128,22 @@ export default function Form({ unit, handleClose }) {
               )}
             </label>
 
-            <LocationFieldsSelect />
+            <LocationFieldsSelect t={t} isAr={isAr} />
 
             <label className="block space-y-0.5">
-              <span className="block mobile-view:text-xs">Unit ID</span>
+              <span className="block mobile-view:text-xs">{t("unitId")}</span>
               <input
                 className="form-input read-only:opacity-55 cursor-not-allowed"
                 type="text"
                 readOnly
-                value={unit?.unit_no || "Select unit"}
+                value={unit?.unit_no || t("select-unit")}
               />
 
               <input
                 {...register("unit_id", {
-                  required: "Unit name is required",
+                  required: t("unitName-required"),
                   validate: (value) =>
-                    value.trim().length > 0 || "Unit name cannot be empty",
+                    value.trim().length > 0 || t("unitName-empty"),
                 })}
                 className="form-input read-only:opacity-55 cursor-not-allowed"
                 type="hidden"
@@ -150,9 +161,9 @@ export default function Form({ unit, handleClose }) {
             <div className="my-4 mobile-view:my-1 relative col-span-full">
               <button
                 type="submit"
-                className="bg-linear-to-r from-cyan-500 to-sky-700 px-9 cursor-pointer hover:opacity-70 transition-opacity duration-300 active:opacity-70 rounded-lg py-3 mx-auto sticky mobile-view:py-1.5 mobile-view:px-4.5 lg:bottom-8 mobile-view:bottom-auto left-1/2 -translate-x-1/2 mobile-view:text-sm"
+                className={`bg-linear-to-r from-cyan-500 to-sky-700 px-9 cursor-pointer hover:opacity-70 transition-opacity duration-300 active:opacity-70 rounded-lg py-3 mx-auto sticky mobile-view:py-1.5 mobile-view:px-4.5 lg:bottom-8 mobile-view:bottom-auto ${isAr ? "right-1/2 translate-x-1/2" : "left-1/2 -translate-x-1/2"}  mobile-view:text-sm`}
               >
-                Submit
+                {t("submit")}
               </button>
             </div>
           </form>

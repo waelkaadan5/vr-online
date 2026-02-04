@@ -6,18 +6,21 @@ import { Suspense, useState } from "react";
 import { OrbitControls } from "@react-three/drei";
 import { activeCurrentScene } from "../global/SceneManager";
 
-const models = [
-  { id: "FirstFloor", name: "Al-Sadafa_B1_FirstFloor", label: "First Floor" },
-  {
-    id: "GroundFloor",
-    name: "Al-Sadafa_B1_GroundFloor-v1",
-    label: "Ground Floor",
-  },
-  { id: "Roof", name: "Al-Sadafa_B1_Roof", label: "Roof Top" },
-  { id: "Villa", name: "Al-Sadafa_B1VILLA", label: "Full Villa" },
-];
-
-export default function Scene({ is3dOpen, setIs3dOpen }) {
+export default function Scene({ t, is3dOpen, setIs3dOpen }) {
+  const models = [
+    {
+      id: "FirstFloor",
+      name: "Al-Sadafa_B1_FirstFloor",
+      label: t("firstFloor"),
+    },
+    {
+      id: "GroundFloor",
+      name: "Al-Sadafa_B1_GroundFloor-v1",
+      label: t("groundFloor"),
+    },
+    { id: "Roof", name: "Al-Sadafa_B1_Roof", label: t("roofTop") },
+    { id: "Villa", name: "Al-Sadafa_B1VILLA", label: t("fullVilla") },
+  ];
   const [selectedModel, setSelectedModel] = useState(models[0].name);
 
   if (!is3dOpen) return;

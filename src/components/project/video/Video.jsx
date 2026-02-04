@@ -2,11 +2,11 @@ import {
   activeScene,
   deactiveScene,
   sceneRegistry,
-} from "../global/SceneManager";
+} from "../../global/SceneManager";
 
 export default function Video({
   number,
-  sceneControls,
+  sceneControlsRef,
   onLoaded,
   projectName,
   time = "day",
@@ -19,8 +19,8 @@ export default function Video({
   const prevAngle = `angle${number - 1}`;
 
   const rePlay = () => {
-    if (sceneControls?.current)
-      sceneControls.current.classList.remove("disable-controls");
+    if (sceneControlsRef?.current)
+      sceneControlsRef.current.classList.remove("disable-controls");
   };
 
   const turnSrc = `/videos/projects/${projectName}/${time}/turn${number}`;
@@ -31,9 +31,9 @@ export default function Video({
     number - 1 || 4
   }.webp`;
 
-  const reversePoster = `/imgs/projects/${projectName}/${time}/${
-    number == 4 ? 1 : number + 1
-  }.webp`;
+  // const reversePoster = `/imgs/projects/${projectName}/${time}/${
+  //   number == 4 ? 1 : number + 1
+  // }.webp`;
   const isFirstVideo = number == 1;
 
   return (

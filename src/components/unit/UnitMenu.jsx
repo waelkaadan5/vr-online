@@ -1,57 +1,105 @@
 import Form from "../form/Form";
 import UnitGallery from "./UnitGallery";
 import Scene from "../3d/Scene";
+import useUnitStore from "../../stores/useUnitStore";
 
-import { useState } from "react";
 import { formatNumber } from "../../utils/helpers";
-import { Link } from "react-router-dom";
 import { deactiveCurrentScene } from "../global/SceneManager";
+import { useTranslation } from "react-i18next";
+import { useEffect, useState } from "react";
+import FavoriteIcon from "../favorites/FavoriteIcon";
 
-function Btns({ handleOpenForm, handleOpenGallery, className }) {
+function Btns({ handleOpenForm, handleOpenGallery, className, unit, t }) {
+  const unitId = unit?.id;
+
+  const setUnitData = useUnitStore((state) => state.setUnit);
+
+  const setUnit = (e) => {
+    e.preventDefault();
+    window.localStorage.setItem("currentUnit", unitId);
+    setTimeout(() => {
+      window.location.href = "https://interior.vr-twins.com/";
+    }, 0);
+  };
+
   return (
     <div
-      className={`lg:[background:radial-gradient(83.12%_98.09%_at_112.61%_30.33%,rgba(255,255,255,0.16)_0%,rgba(255,255,255,0.00)_100%),rgba(152,204,253,0.08)] w-full rounded-full mx-auto lg:backdrop-blur-sm lg:[box-shadow:0_4px_4px_0_rgba(0,0,0,0.25),0_47px_32px_-16px_rgba(0,0,0,0.15),0_0_48.4px_0_rgba(255,255,255,0.25)_inset] text-white flex justify-evenly lg:px-6 lg:py-4.5 mobile-view:p-0! mobile-view:text-[0.6rem] text-center max-lg:text-[0.6rem] max-lg:space-x-1.5 mobile-view:space-x-1.5 mobile-view:shadow-none mobile-view:backdrop-blur-none mobile-view:bg-none ${className}`}
+      className={`lg:[background:radial-gradient(83.12%_98.09%_at_112.61%_30.33%,rgba(255,255,255,0.16)_0%,rgba(255,255,255,0.00)_100%),rgba(152,204,253,0.08)] w-full rounded-full mx-auto lg:backdrop-blur-sm lg:[box-shadow:0_4px_4px_0_rgba(0,0,0,0.25),0_47px_32px_-16px_rgba(0,0,0,0.15),0_0_48.4px_0_rgba(255,255,255,0.25)_inset] text-white flex justify-evenly lg:px-6 lg:py-4.5 mobile-view:p-0! mobile-view:text-[0.6rem] text-center max-lg:text-[0.6rem] max-lg:space-x-1 mobile-view:space-x-1 mobile-view:shadow-none mobile-view:backdrop-blur-none mobile-view:bg-none ${className}`}
     >
       <button
-        onClick={handleOpenForm}
-        className="[background:linear-gradient(0deg,rgba(0,0,0,0.2)_0%,rgba(0,0,0,0.2)_100%),radial-gradient(83.12%_98.09%_at_112.61%_30.33%,rgba(255,255,255,0.16)_0%,rgba(255,255,255,0)_100%),rgba(152,204,253,0.7)] lg:px-10 lg:py-3 mobile-view:px-2 mobile-view:py-1 px-2 py-1 lg:rounded-full cursor-pointer hover:opacity-70 transition-opacity duration-300 mobile-view:rounded-md rounded-md"
+        id="interest-btn"
+        onClick={() => {
+          setUnitData(unit);
+          handleOpenForm();
+        }}
+        className="[background:linear-gradient(0deg,rgba(0,0,0,0.2)_0%,rgba(0,0,0,0.2)_100%),radial-gradient(83.12%_98.09%_at_112.61%_30.33%,rgba(255,255,255,0.16)_0%,rgba(255,255,255,0)_100%),rgba(152,204,253,0.7)] lg:px-10 lg:py-3 mobile-view:px-1.5 mobile-view:py-1 px-1.5 py-1 lg:rounded-full cursor-pointer hover:opacity-70 transition-opacity duration-300 mobile-view:rounded-md rounded-md"
       >
-        Interest
+        {t("interest")}
       </button>
 
-      <a
-        href="https://interior.vr-twins.com/"
-        className="[background:linear-gradient(0deg,rgba(0,0,0,0.2)_0%,rgba(0,0,0,0.2)_100%),radial-gradient(83.12%_98.09%_at_112.61%_30.33%,rgba(255,255,255,0.16)_0%,rgba(255,255,255,0)_100%),rgba(152,204,253,0.7)] lg:px-10 lg:py-3 mobile-view:px-2 mobile-view:py-1 px-2 py-1 lg:rounded-full cursor-pointer hover:opacity-70 transition-opacity duration-300 mobile-view:rounded-md rounded-md"
+      <button
+        id="interior-btn"
+        onClick={setUnit}
+        className="[background:linear-gradient(0deg,rgba(0,0,0,0.2)_0%,rgba(0,0,0,0.2)_100%),radial-gradient(83.12%_98.09%_at_112.61%_30.33%,rgba(255,255,255,0.16)_0%,rgba(255,255,255,0)_100%),rgba(152,204,253,0.7)] lg:px-10 lg:py-3 mobile-view:px-1.5 mobile-view:py-1 px-1.5 py-1 lg:rounded-full cursor-pointer hover:opacity-70 transition-opacity duration-300 mobile-view:rounded-md rounded-md"
       >
-        Interior
-      </a>
+        {t("interior")}
+      </button>
 
       <button
+        id="media-btn"
         onClick={handleOpenGallery}
-        className="[background:linear-gradient(0deg,rgba(0,0,0,0.2)_0%,rgba(0,0,0,0.2)_100%),radial-gradient(83.12%_98.09%_at_112.61%_30.33%,rgba(255,255,255,0.16)_0%,rgba(255,255,255,0)_100%),rgba(152,204,253,0.7)] lg:px-10 lg:py-3 mobile-view:px-2 mobile-view:py-1 px-2 py-1 lg:rounded-full cursor-pointer hover:opacity-70 transition-opacity duration-300 mobile-view:rounded-md rounded-md"
+        className="[background:linear-gradient(0deg,rgba(0,0,0,0.2)_0%,rgba(0,0,0,0.2)_100%),radial-gradient(83.12%_98.09%_at_112.61%_30.33%,rgba(255,255,255,0.16)_0%,rgba(255,255,255,0)_100%),rgba(152,204,253,0.7)] lg:px-10 lg:py-3 mobile-view:px-1.5 mobile-view:py-1 px-1.5 py-1 lg:rounded-full cursor-pointer hover:opacity-70 transition-opacity duration-300 mobile-view:rounded-md rounded-md"
       >
-        Media
+        {t("media")}
       </button>
     </div>
   );
 }
 
 export default function UnitMenu({ unit, loading, handleClose, open }) {
-  const [isFormOpen, setIsFormOpen] = useState(false);
-  const [isGalleryOpen, setIsGalleryOpen] = useState(false);
-  const [is3dOpen, setIs3dOpen] = useState(false);
+  const {
+    isFormOpen,
+    closeForm,
+    openForm,
+    isGalleryOpen,
+    openGallery,
+    closeGallery,
+    open3D,
+    close3D,
+    is3dOpen,
+  } = useUnitStore();
 
-  const handleCloseForm = () => setIsFormOpen(false);
-  const handleCloseGallery = () => setIsGalleryOpen(false);
+  const { t, i18n } = useTranslation("translation", { keyPrefix: "Units" });
 
-  const handleOpenForm = () => setIsFormOpen(true);
-  const handleOpenGallery = () => {
-    setIsGalleryOpen(true);
-  };
+  const isAr = i18n.language == "ar";
+
+  const [isMobileLayout, setIsMobileLayout] = useState(false);
+
+  useEffect(() => {
+    const mqMaxLg = window.matchMedia("(max-width: 1024px)");
+    const mqMobileView = window.matchMedia(
+      "(orientation: landscape) and (max-height: 600px) and (max-width: 1200px)",
+    );
+
+    const check = () => {
+      setIsMobileLayout(mqMaxLg.matches || mqMobileView.matches);
+    };
+
+    check();
+
+    mqMaxLg.addEventListener("change", check);
+    mqMobileView.addEventListener("change", check);
+
+    return () => {
+      mqMaxLg.removeEventListener("change", check);
+      mqMobileView.removeEventListener("change", check);
+    };
+  }, []);
+
   return (
     <>
       <div
-        className={`fixed top-0 right-0 w-max h-screen h-svh z-50 translate-x-15 opacity-0 pointer-events-none transition-[translate,opacity]  duration-400 ${
+        className={`fixed top-0 right-0 w-max h-screen h-svh z-50 translate-x-15 opacity-0 pointer-events-none transition-[translate,opacity] duration-400 ${
           open ? "pointer-events-auto! opacity-100! translate-x-0!" : ""
         }`}
       >
@@ -60,6 +108,10 @@ export default function UnitMenu({ unit, loading, handleClose, open }) {
             isGalleryOpen || isFormOpen ? "opacity-0" : ""
           }`}
         >
+          <div
+            id="unit-menu"
+            className="absolute top-0 left-0 w-full h-full -translate-x-15 pointer-events-none"
+          />
           <div
             className={`absolute top-1/2 left-1/2 -translate-1/2 w-full ${
               loading ? "" : "hidden"
@@ -91,8 +143,11 @@ export default function UnitMenu({ unit, loading, handleClose, open }) {
                 />
               </svg>
             </button>
+
+            <FavoriteIcon unitId={unit?.id} />
+
             <h2 className="lg:text-xl mobile-view:text-xs text-xs text-white border-b-2  border-b-light-blue lg:pb-2 mobile-view:pb-0.5 pb-0.5 lg:mb-8 mobile-view:mb-3 mb-3">
-              {unit?.unit_no || "UNIT NAME"}
+              {unit?.unit_no || t("unitName")}
             </h2>
 
             <figure className="flex items-start lg:gap-5 mobile-view:gap-2.5 gap-2.5 lg:mb-8 mobile-view:mb-3 mb-3">
@@ -100,59 +155,78 @@ export default function UnitMenu({ unit, loading, handleClose, open }) {
                 <button
                   title="unit model image"
                   onClick={() => {
-                    setIs3dOpen(true);
-
+                    open3D();
                     deactiveCurrentScene();
                   }}
                 >
                   <img
+                    id="model-btn"
                     src="/imgs/units/unit-model.webp"
                     alt="unit model image"
-                    className="lg:max-w-72 mobile-view:max-w-35 max-w-35"
+                    className="lg:max-w-70 mobile-view:max-w-35 max-w-35"
                   />
                 </button>
-                <Btns
-                  className="lg:hidden mobile-view:flex"
-                  handleOpenForm={handleOpenForm}
-                  handleOpenGallery={handleOpenGallery}
-                />
+
+                {isMobileLayout && (
+                  <Btns
+                    t={t}
+                    className="lg:hidden mobile-view:flex"
+                    unit={unit}
+                    handleOpenForm={openForm}
+                    handleOpenGallery={openGallery}
+                  />
+                )}
               </div>
 
-              <figcaption>
-                <ul className="lg:space-y-2.5 mobile-view:space-y-1 space-y-1 text-shadow-[0_0_1px_rgba(0,0,0,1)] text-white lg:text-lg mobile-view:text-[0.7rem] text-[0.7rem]">
+              <figcaption className="w-max">
+                <ul
+                  className={`${isAr ? "[direction:rtl]" : ""} lg:space-y-2.5 mobile-view:space-y-1 space-y-1 text-shadow-[0_0_1px_rgba(0,0,0,1)] text-white lg:text-lg mobile-view:text-[0.7rem] text-[0.7rem]`}
+                >
                   <li className="flex justify-between lg:gap-10 mobile-view:gap-3 gap-3 [background:radial-gradient(83.12%_98.09%_at_112.61%_30.33%,rgba(255,255,255,0.16)_0%,rgba(255,255,255,0.00)_100%)] border-b border-gray-300/80 rounded-lg lg:px-4 px-1.5 mobile-view:px-1.5 py-1">
-                    <span>Bedrooms</span>
+                    <span>{t("bedrooms")}</span>
                     <span>{unit?.bedrooms_count || 0}</span>
                   </li>
                   <li className="flex justify-between lg:gap-10 mobile-view:gap-3 gap-3 [background:radial-gradient(83.12%_98.09%_at_112.61%_30.33%,rgba(255,255,255,0.16)_0%,rgba(255,255,255,0.00)_100%)] border-b border-gray-300/80 rounded-lg lg:px-4 px-1.5 mobile-view:px-1.5 py-1">
-                    <span>Bathrooms</span>
+                    <span>{t("bathrooms")}</span>
                     <span>{unit?.bathrooms_count || 0}</span>
                   </li>
                   <li className="flex justify-between lg:gap-10  mobile-view:gap-3 gap-3 [background:radial-gradient(83.12%_98.09%_at_112.61%_30.33%,rgba(255,255,255,0.16)_0%,rgba(255,255,255,0.00)_100%)] border-b border-gray-300/80 rounded-lg lg:px-4 mobile-view:px-1.5 px-1.5 py-1">
-                    <span>Surface</span>
-                    <span>{unit?.surface || 0}m</span>
+                    <span>{t("surface")}</span>
+                    <span>
+                      {unit?.surface || 0} {""}
+                      {t("m")}
+                    </span>
                   </li>
 
-                  <li className="flex justify-between lg:gap-10  mobile-view:gap-3 gap-3 [background:radial-gradient(83.12%_98.09%_at_112.61%_30.33%,rgba(255,255,255,0.16)_0%,rgba(255,255,255,0.00)_100%)] border-b border-gray-300/80 rounded-lg lg:px-4 px-1.5 mobile-view:px-1.5 py-1">
-                    <span>Price</span>
-                    <span>{formatNumber(unit?.price || 0)}</span>
+                  <li
+                    className={`flex justify-between lg:gap-10  mobile-view:gap-3 gap-3 [background:radial-gradient(83.12%_98.09%_at_112.61%_30.33%,rgba(255,255,255,0.16)_0%,rgba(255,255,255,0.00)_100%)] border-b border-gray-300/80 rounded-lg lg:px-4 px-1.5 mobile-view:px-1.5 py-1 ${isAr ? "[direction:rtl]" : ""}`}
+                  >
+                    <span>{t("price")}</span>
+                    <span>
+                      {formatNumber(unit?.price || 0)} {""}
+                      {t("SAR")}
+                    </span>
                   </li>
                 </ul>
               </figcaption>
             </figure>
 
-            <Btns
-              className="max-lg:hidden mobile-view:hidden"
-              handleOpenForm={handleOpenForm}
-              handleOpenGallery={handleOpenGallery}
-            />
+            {!isMobileLayout && (
+              <Btns
+                t={t}
+                className="max-lg:hidden mobile-view:hidden"
+                unit={unit}
+                handleOpenForm={openForm}
+                handleOpenGallery={openGallery}
+              />
+            )}
           </div>
         </div>
       </div>
 
-      {isFormOpen && <Form handleClose={handleCloseForm} unit={unit} />}
-      {isGalleryOpen && <UnitGallery closeHandler={handleCloseGallery} />}
-      {is3dOpen && <Scene is3dOpen={is3dOpen} setIs3dOpen={setIs3dOpen} />}
+      {isFormOpen && <Form handleClose={closeForm} />}
+      {isGalleryOpen && <UnitGallery closeHandler={closeGallery} />}
+      {is3dOpen && <Scene t={t} is3dOpen={is3dOpen} setIs3dOpen={close3D} />}
     </>
   );
 }

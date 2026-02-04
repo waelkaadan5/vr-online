@@ -4,18 +4,16 @@ import { useContext } from "react";
 import { MenusContext } from "../../context/MenusProvider";
 
 export default function InfoBtn() {
-  const { aboutMenuRef, aboutOverlayRef, sideMenuRef } =
-    useContext(MenusContext);
+  const { aboutMenuRef, sideMenuRef } = useContext(MenusContext);
 
   const handleClick = () => {
-    if (!aboutOverlayRef.current) return;
-    aboutOverlayRef.current.classList.remove("about-overlay-hide");
-    aboutMenuRef.current.classList.remove("about-menu-hide");
+    if (!aboutMenuRef.current) return;
+    aboutMenuRef.current.classList.remove("hide-about-menu");
     sideMenuRef.current.classList.add("hide-opacity");
   };
   return (
     <li className="absolute lg:translate-x-32 lg:-translate-y-12 mobile-view:translate-x-30 mobile-view:-translate-y-8 translate-x-30 -translate-y-8">
-      <button onClick={handleClick}>
+      <button id="info-icon" onClick={handleClick} title="info">
         <CircleIcon className="size-14 flex flex-col gap-y-0.5">
           <svg
             xmlns="http://www.w3.org/2000/svg"

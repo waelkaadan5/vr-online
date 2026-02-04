@@ -63,25 +63,18 @@ function InfoText() {
 }
 
 function AboutWindow() {
-  const { aboutOverlayRef, aboutMenuRef, sideMenuRef } =
-    useContext(MenusContext);
+  const { aboutMenuRef, sideMenuRef } = useContext(MenusContext);
 
   const handleClose = () => {
-    aboutOverlayRef.current.classList.add("about-overlay-hide");
-    aboutMenuRef.current.classList.add("about-menu-hide");
+    aboutMenuRef.current.classList.add("hide-about-menu");
     sideMenuRef.current.classList.replace("hide-opacity", "delay-150");
   };
   return (
     <div
-      id="about-overlay"
-      ref={aboutOverlayRef}
-      className={`xs:bg-black/50 bg-black/60 transition-opacity about-overlay-hide duration-500 fixed top-0 left-0 w-screen h-screen h-svh fullscreen z-100`}
+      ref={aboutMenuRef}
+      className="xs:bg-black/50 bg-black/60 transition-opacity hide-about-menu duration-500 fixed top-0 left-0 w-screen h-screen h-svh fullscreen z-100"
     >
-      <div
-        id="about-menu"
-        ref={aboutMenuRef}
-        className={`xl:w-7xl w-[95%] max-xl:h-[70vh] max-xs:h-full mobile-view:h-[80%]! mobile-view:w-[80%]! mobile-view:max-md:w-[95%]! about-menu-hide xs:rounded-[3rem] absolute top-1/2 left-1/2 radial-bg border border-border xl:p-12 lg:p-7 mobile-view:p-4 p-4 [direction:ltr] transition-transform duration-500 [transform:translate(-50%,-50%)] grid items-start min-h-0 will-change-transform`}
-      >
+      <div className="xl:w-7xl w-[95%] max-xl:h-[70vh] max-xs:h-full mobile-view:h-[80%]! mobile-view:w-[80%]! mobile-view:max-md:w-[95%]! menu xs:rounded-[3rem] absolute top-1/2 left-1/2 radial-bg border border-border xl:p-12 lg:p-7 mobile-view:p-4 p-4 [direction:ltr] transition-transform duration-500 [transform:translate(-50%,-50%)] grid items-start min-h-0 will-change-transform">
         <button
           onClick={handleClose}
           className="absolute lg:top-3 lg:right-4 mobile-view:top-1.5 top-1.5 mobile-view:right-3 right-3 z-50 cursor-pointer transition-transform hover:scale-90 hover:rotate-180 duration-300"
@@ -100,6 +93,7 @@ function AboutWindow() {
             />
           </svg>
         </button>
+
         <figure className="sm:rounded-[3rem] xl:py-8 lg:py-4 mobile-view:py-2 py-2 xs:border border-border grid grid-cols-2 xs:justify-center md:gap-8 gap-4 min-h-0 h-full grid-rows-1">
           <ImageSlider />
 

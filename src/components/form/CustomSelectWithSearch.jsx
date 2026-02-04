@@ -1,11 +1,16 @@
-import { Listbox } from "@headlessui/react";
+import {
+  Listbox,
+  ListboxButton,
+  ListboxOption,
+  ListboxOptions,
+} from "@headlessui/react";
 import { Fragment, useState, useEffect, useMemo, useRef } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { Virtuoso } from "react-virtuoso";
 
 const OptionRow = ({ option, itemClassName }) => {
   return (
-    <Listbox.Option
+    <ListboxOption
       value={option.value}
       className={({ active }) =>
         `px-3 py-3.5 mobile-view:py-2 cursor-pointer select-none truncate ${
@@ -18,7 +23,7 @@ const OptionRow = ({ option, itemClassName }) => {
       }
     >
       {option.label}
-    </Listbox.Option>
+    </ListboxOption>
   );
 };
 
@@ -28,16 +33,15 @@ export default function CustomSelectWithSearch({
   value,
   onChange,
   setState,
-
+  isAr,
   className = "",
   btnClassName = "",
   itemClassName = "",
   arrowClassName = "",
   disabled = false,
-  otherSearchField = undefined,
 }) {
   const [selected, setSelected] = useState(
-    options.find((opt) => opt.value === value) || null
+    options.find((opt) => opt.value === value) || null,
   );
   const [query, setQuery] = useState("");
   const listRef = useRef(null);
@@ -49,7 +53,7 @@ export default function CustomSelectWithSearch({
   const filteredOptions = useMemo(() => {
     if (!query) return options;
     return options.filter((opt) =>
-      opt.label.toLowerCase().includes(query.toLowerCase())
+      opt.label.toLowerCase().includes(query.toLowerCase()),
     );
   }, [options, query]);
 
@@ -70,12 +74,14 @@ export default function CustomSelectWithSearch({
       >
         {({ open }) => (
           <>
-            <Listbox.Button
-              className={`w-full form-input text-left text-white  ${btnClassName} ${
+            <ListboxButton
+              className={`w-full  form-input text-left text-white  ${btnClassName} ${
                 disabled ? "opacity-60 cursor-not-allowed" : "cursor-pointer"
               }`}
             >
-              <span className="block truncate capitalize">
+              <span
+                className={`block ${isAr ? "[direction:rtl] text-right" : ""} truncate capitalize`}
+              >
                 {selected?.label && selected?.label !== "none"
                   ? selected?.label
                   : label}
@@ -83,7 +89,7 @@ export default function CustomSelectWithSearch({
               <motion.svg
                 animate={{ rotate: open ? 180 : 0 }}
                 transition={{ duration: 0.25 }}
-                className={`absolute ltr:right-3.5 rtl:left-3.5 top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none ${arrowClassName}`}
+                className={`absolute ${isAr ? "left-3.5" : "right-3.5"} top-1/2 -translate-y-1/2 text-gray-500 pointer-events-none ${arrowClassName}`}
                 xmlns="http://www.w3.org/2000/svg"
                 width="12"
                 height="8"
@@ -92,11 +98,11 @@ export default function CustomSelectWithSearch({
               >
                 <path d="M6 4.59999L10.6 -6.19888e-06L12 1.39999L6 7.39999L0 1.39999L1.4 -6.19888e-06L6 4.59999Z" />
               </motion.svg>
-            </Listbox.Button>
+            </ListboxButton>
 
             <AnimatePresence>
               {open && (
-                <Listbox.Options static as={Fragment}>
+                <ListboxOptions static as={Fragment}>
                   <motion.div
                     initial={{ opacity: 0, y: 15 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -131,11 +137,11 @@ export default function CustomSelectWithSearch({
                       />
                     ) : (
                       <div className="px-3 py-4 text-white text-cente text-sm">
-                        {"No results found"}
+                        No results found
                       </div>
                     )}
                   </motion.div>
-                </Listbox.Options>
+                </ListboxOptions>
               )}
             </AnimatePresence>
           </>
