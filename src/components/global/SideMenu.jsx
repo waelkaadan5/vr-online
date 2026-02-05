@@ -136,6 +136,7 @@ export default function SideMenu({ t, i18n }) {
             setFilter={setFilter}
             isFilterOpen={isFilterOpen}
             currentScene={currentScene}
+            isFavoriteOpen={isFavoritesMenuOpen}
           />
         </div>
       </div>

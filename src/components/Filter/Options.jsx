@@ -10,6 +10,7 @@ export default function Options({
   setFilter,
   currentScene,
   isFilterOpen,
+  isFavoriteOpen,
   t,
   i18n,
 }) {
@@ -86,36 +87,42 @@ export default function Options({
         </h3>
         <div className="grid landscape:grid-cols-[repeat(3,minmax(max-content,1fr))] grid-cols-2 lg:gap-y-3 gap-y-1.5 lg:gap-x-2 mobile-view:gap-y-1.5 mobile-view:gap-x-1 gap-x-1">
           <Option
+            isFavoriteOpen={isFavoriteOpen}
             isFilterOpen={isFilterOpen}
             text="A"
             field={{ field: "type", value: 0 }}
             setFilter={setFilter}
           />
           <Option
+            isFavoriteOpen={isFavoriteOpen}
             isFilterOpen={isFilterOpen}
             text="B"
             field={{ field: "type", value: 1 }}
             setFilter={setFilter}
           />
           <Option
+            isFavoriteOpen={isFavoriteOpen}
             isFilterOpen={isFilterOpen}
             text="C"
             field={{ field: "type", value: 2 }}
             setFilter={setFilter}
           />
           <Option
+            isFavoriteOpen={isFavoriteOpen}
             isFilterOpen={isFilterOpen}
             text="D"
             field={{ field: "type", value: 3 }}
             setFilter={setFilter}
           />
           <Option
+            isFavoriteOpen={isFavoriteOpen}
             isFilterOpen={isFilterOpen}
             text="E"
             field={{ field: "type", value: 4 }}
             setFilter={setFilter}
           />
           <Option
+            isFavoriteOpen={isFavoriteOpen}
             isFilterOpen={isFilterOpen}
             text="F"
             field={{ field: "type", value: 5 }}
@@ -143,18 +150,21 @@ export default function Options({
         </h3>
         <div className="grid landscape:grid-cols-[repeat(3,minmax(max-content,1fr))] grid-cols-2 lg:gap-y-3 gap-y-1.5 lg:gap-x-2 mobile-view:gap-y-1.5 mobile-view:gap-x-1 gap-x-1">
           <Option
+            isFavoriteOpen={isFavoriteOpen}
             isFilterOpen={isFilterOpen}
             text="1"
             field={{ field: "bedrooms_count", value: 1 }}
             setFilter={setFilter}
           />
           <Option
+            isFavoriteOpen={isFavoriteOpen}
             isFilterOpen={isFilterOpen}
             text="2"
             field={{ field: "bedrooms_count", value: 2 }}
             setFilter={setFilter}
           />
           <Option
+            isFavoriteOpen={isFavoriteOpen}
             isFilterOpen={isFilterOpen}
             text="3"
             field={{ field: "bedrooms_count", value: 3 }}
@@ -168,18 +178,21 @@ export default function Options({
         </h3>
         <div className="grid landscape:grid-cols-[repeat(3,minmax(max-content,1fr))] grid-cols-2 lg:gap-y-3 gap-y-1.5 lg:gap-x-2 mobile-view:gap-y-1.5 mobile-view:gap-x-1 gap-x-1">
           <Option
+            isFavoriteOpen={isFavoriteOpen}
             isFilterOpen={isFilterOpen}
             text="1"
             field={{ field: "bathrooms_count", value: 1 }}
             setFilter={setFilter}
           />
           <Option
+            isFavoriteOpen={isFavoriteOpen}
             isFilterOpen={isFilterOpen}
             text="2"
             field={{ field: "bathrooms_count", value: 2 }}
             setFilter={setFilter}
           />
           <Option
+            isFavoriteOpen={isFavoriteOpen}
             isFilterOpen={isFilterOpen}
             text="3"
             field={{ field: "bathrooms_count", value: 3 }}

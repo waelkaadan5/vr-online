@@ -1,11 +1,18 @@
 import { useEffect, useState } from "react";
 
-export default function Option({ text, field, isFilterOpen, setFilter }) {
+export default function Option({
+  text,
+  field,
+  isFilterOpen,
+  setFilter,
+  isFavoriteOpen,
+}) {
   const [isActive, setIsActive] = useState(false);
 
   useEffect(() => {
+    if (isFavoriteOpen || isFilterOpen) return;
     setIsActive(false);
-  }, [isFilterOpen]);
+  }, [isFilterOpen, isFavoriteOpen]);
 
   const handleClick = () => {
     setIsActive((active) => !active);
