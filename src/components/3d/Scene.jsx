@@ -25,7 +25,7 @@ export default function Scene({ t, is3dOpen, setIs3dOpen }) {
 
   if (!is3dOpen) return;
   return (
-    <div className="w-full h-screen relative z-100">
+    <div className="w-full h-screen fullscreen absolute top-0 left-0 z-100">
       <div className="absolute top-6 left-1/2 -translate-x-1/2 z-10 flex gap-3 flex-wrap justify-center w-full px-4">
         {models.map((m) => (
           <button

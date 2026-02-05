@@ -226,7 +226,7 @@ export default function UnitMenu({ unit, loading, handleClose, open }) {
 
       {isFormOpen && <Form handleClose={closeForm} />}
       {isGalleryOpen && <UnitGallery closeHandler={closeGallery} />}
-      {is3dOpen && <Scene t={t} is3dOpen={is3dOpen} setIs3dOpen={close3D} />}
+      {true && <Scene t={t} is3dOpen={is3dOpen} setIs3dOpen={close3D} />}
     </>
   );
 }
