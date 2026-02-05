@@ -148,6 +148,7 @@ export default function ProjectTour({ openUnitCard, isLoading, handleClose }) {
       className="bg-transparent! shadow-none!"
       highlightedMaskClassName="cursor-pointer w-full h-full pointer-events-auto! block!"
       showPrevNextButtons={false}
+      maskClassName="z-50!"
       showDots={false}
       onClickMask={() => false}
       onClickHighlighted={(_e, tour) => {

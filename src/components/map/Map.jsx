@@ -18,13 +18,13 @@ export default function Map() {
 
   if (!isMapOpen) return null;
   return (
-    <div className="w-screen h-screen absolute top-0 left-0 z-10">
+    <div className="w-screen h-screen absolute top-0 left-0 z-100000">
       <LoadingScreen />
       <BackBtn onClick={handleClick} />
 
       <iframe
         src="https://development.vr-twins.com/public/map"
-        className="w-full h-full border-0 absolute"
+        className="w-full h-full border-0 absolute z-50"
         allowFullScreen
       />
     </div>

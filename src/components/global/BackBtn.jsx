@@ -11,7 +11,7 @@ export default function BackBtn({
 }) {
   return !isLink ? (
     <button
-      className={`absolute lg:top-10 lg:left-6 mobile-view:top-3 top-3 mobile-view:left-4 left-4 transition-opacity duration-300 types-back z-10 ${ClassName}`}
+      className={`absolute lg:top-10 lg:left-6 mobile-view:top-3 top-3 mobile-view:left-4 left-4 transition-opacity duration-300 types-back z-10000 ${ClassName}`}
       onClick={onClick}
     >
       <CircleIcon className="size-14">
