@@ -7,7 +7,7 @@ export default function FavoriteIcon({ unitId, mainClassName }) {
     <button
       className={
         mainClassName ||
-        "cursor-pointer lg:top-[1.45rem] mobile-view:top-2 top-2 lg:right-14 mobile-view:right-9 right-9 absolute"
+        "cursor-pointer lg:top-[1.45rem] mobile-view:top-2 top-2 lg:right-17 mobile-view:right-11 right-11 absolute"
       }
       onClick={() => addFavorite(unitId)}
     >
