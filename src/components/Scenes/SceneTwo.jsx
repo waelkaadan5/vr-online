@@ -13,6 +13,8 @@ export default function SceneTwo() {
         src="/imgs/Project.webp"
         alt="master plan"
         draggable={false}
+        loading="eager"
+        fetchPriority="high"
         className="absolute inset-0 w-screen h-screen h-svh fullscreen hidden object-cover"
       ></img>
 

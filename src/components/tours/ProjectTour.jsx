@@ -18,7 +18,7 @@ const StartTour = ({ t, resetAll }) => {
         setIsOpen(true);
         resetAll();
       }}
-      className={`fixed ${isOpen ? "opacity-0" : ""} duration-200 transition-opacity z-50 lg:bottom-10 lg:right-10 mobile-view:bottom-6 mobile-view:right-6 cursor-pointer dark-bg text-white rounded-xl px-6 py-3 shadow-[0_4px_4px_0_rgba(0,0,0,0.25),0_47px_32px_-16px_rgba(0,0,0,0.15),inset_0_0_48.4px_0_rgba(255,255,255,0.25)] max-lg:text-sm`}
+      className={`fixed ${isOpen ? "opacity-0" : ""} duration-300 transition-all z-50 lg:bottom-10 lg:right-10 mobile-view:bottom-6 mobile-view:right-6 cursor-pointer dark-bg text-white lg:rounded-xl mobile-view:rounded-lg rounded-lg lg:px-6 lg:py-3 mobile-view:px-3.5 px-3.5 mobile-view:py-2.5 py-2.5 lg:shadow-[0_4px_4px_0_rgba(0,0,0,0.25),0_47px_32px_-16px_rgba(0,0,0,0.15),inset_0_0_48.4px_0_rgba(255,255,255,0.25),0_0_20px_0_#37475f] mobile-view:text-[0.7rem] max-lg:text-[0.7rem] hover:scale-105 active:scale-105 shadow-[0_4px_4px_0_rgba(0,0,0,0.25),0_47px_32px_-16px_rgba(0,0,0,0.15),inset_0_0_48.4px_0_rgba(255,255,255,0.25),0_0_30px_0_#37475f]`}
     >
       {t("start")}
     </button>
@@ -35,7 +35,7 @@ const EndTour = ({ t, resetAll }) => {
         setCurrentStep(0);
         setIsOpen(false);
       }}
-      className={`fixed ${!isOpen ? "opacity-0 pointer-events-none" : ""} duration-200 transition-opacity z-[100000] lg:bottom-10 mobile-view:bottom-6 -translate-x-1/2 left-1/2 cursor-pointer dark-bg text-white rounded-xl px-6 py-3 shadow-[0_4px_4px_0_rgba(0,0,0,0.25),0_47px_32px_-16px_rgba(0,0,0,0.15),inset_0_0_48.4px_0_rgba(255,255,255,0.25)] `}
+      className={`fixed ${!isOpen ? "opacity-0 pointer-events-none" : ""} duration-200 transition-opacity z-[100000] lg:rounded-xl rounded-lg lg:bottom-10 mobile-view:bottom-6 -translate-x-1/2 left-1/2 cursor-pointer dark-bg text-white lg:px-6 lg:py-3 mobile-view:px-3.5 px-3.5 mobile-view:py-2.5 py-2.5 lg:shadow-[0_4px_4px_0_rgba(0,0,0,0.25),0_47px_32px_-16px_rgba(0,0,0,0.15),inset_0_0_48.4px_0_rgba(255,255,255,0.25),0_0_20px_0_#37475f] mobile-view:text-[0.7rem] max-lg:text-[0.7rem] hover:scale-105 active:scale-105 shadow-[0_4px_4px_0_rgba(0,0,0,0.25),0_47px_32px_-16px_rgba(0,0,0,0.15),inset_0_0_48.4px_0_rgba(255,255,255,0.25),0_0_30px_0_#37475f]`}
     >
       {t("end")}
     </button>
