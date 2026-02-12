@@ -92,6 +92,10 @@ input[type="range"]::-moz-range-thumb {
     @apply hover:fill-green-700/70! active:fill-green-700/70! transition-colors duration-300;
   }
 
+  .glow-ele {
+    @apply lg:animate-glow mobile-view:animate-glow-mob animate-glow-mob rounded-[1000px];
+  }
+
   .hide-opacity {
     @apply opacity-0 pointer-events-none;
   }
@@ -200,6 +204,9 @@ input[type="range"]::-moz-range-thumb {
   --color-border: rgba(255, 255, 255, 0.2);
 
   --breakpoint-xs: 35rem;
+
+  --animate-glow: glowScale 1s infinite ease-in-out;
+  --animate-glow-mob: glowScaleMobile 1s infinite ease-in-out;
 }
 
 .swiper-button-next,
@@ -334,6 +341,37 @@ video {
 }
 
 /* Animations */
+
+@keyframes glowScale {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.15);
+  }
+  50% {
+    transform: scale(1.07);
+    box-shadow: 0 0 15px 15px rgba(255, 255, 255, 0.15);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.15);
+  }
+}
+
+@keyframes glowScaleMobile {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.15);
+  }
+  50% {
+    transform: scale(1.07);
+    box-shadow: 0 0 15px 15px rgba(255, 255, 255, 0.15);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.15);
+  }
+}
+
 @keyframes showAbout {
   to {
     opacity: 1;

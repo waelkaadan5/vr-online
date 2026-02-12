@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { useEffect } from "react";
 
 const Arrow = ({ direction = "right" }) => {
   const rotateMap = {
@@ -42,6 +43,8 @@ const AnimatedArrow = ({ direction }) => (
 
 export default function ArrowHint({
   text,
+  steps,
+  currentStep,
   buttonText,
   onClick,
   isLoading = false,
@@ -49,6 +52,14 @@ export default function ArrowHint({
   hasNextBtn = true,
   hasArrorw = true,
 }) {
+  useEffect(() => {
+    steps.forEach((s) => {
+      document.querySelector(s.selector)?.classList.remove("glow-ele");
+    });
+    const current = steps[currentStep];
+    if (current.notAnimate) return;
+    document.querySelector(current.selector)?.classList.add("glow-ele");
+  }, [currentStep]);
   return (
     <motion.div className="flex relative items-start gap-3">
       {isLoading && (
