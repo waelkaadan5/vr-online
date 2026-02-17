@@ -162,6 +162,7 @@ export default function ProjectTour({ openUnitCard, isLoading, handleClose }) {
       }}
       ContentComponent={(tour) => (
         <ArrowHint
+          hasGlow={false}
           buttonText={t("next")}
           hasArrorw={[0, 1].includes(tour.currentStep)}
           hasNextBtn={

@@ -47,12 +47,14 @@ export default function ArrowHint({
   currentStep,
   buttonText,
   onClick,
+  hasGlow = true,
   isLoading = false,
   direction = "right",
   hasNextBtn = true,
   hasArrorw = true,
 }) {
   useEffect(() => {
+    if (!hasGlow) return;
     steps.forEach((s) => {
       document.querySelector(s.selector)?.classList.remove("glow-ele");
     });
